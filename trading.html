@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendWalk - Shoes & Clothes</title>
+    <style>
+        /* --- Core System Variables & Reset --- */
+        :root {
+            --primary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --success: #2ecc71;
+            --info: #3498db;
+            --text-muted: #7f8c8d;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color:black;
+            color:black;
+            line-height: 1.6;
+        }
+
+        /* --- Dynamic Navigation Bar --- */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .brand-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .brand-link:hover {
+            color: var(--accent);
+        }
+
+        #dynamic-nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            margin: 5px 12px;
+            font-weight: 500;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active-link {
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .lang-select {
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: none;
+            background-color: var(--dark);
+            color: white;
+            margin-left: 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .user-badge {
+            background-color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* --- App Page Framework Layout --- */
+        .page {
+            display: none;
+            padding: 2.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        /* --- Home Page Sections Styling --- */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.65), rgba(44, 62, 80, 0.65)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?fm=jpg&w=1200') no-repeat center/cover;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 4rem;
+        }
+
+        .collection-link {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 280px;
+            box-shadow: var(--card-shadow);
+            text-decoration: none;
+            display: block;
+        }
+
+        .collection-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .collection-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: white;
+        }
+
+        .collection-link:hover img {
+            transform: scale(1.08);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 4rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            font-style: italic;
+        }
+
+        .testimonial-stars {
+            color: #f1c40f;
+            margin-bottom: 10px;
+            font-style: normal;
+        }
+
+        .testimonial-author {
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--primary);
+            font-style: normal;
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        .promo-banner {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .promo-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .promo-form {
+            display: flex;
+            gap: 10px;
+            flex-grow: 1;
+            max-width: 500px;
+        }
+
+        .promo-form input {
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            flex-grow: 1;
+            font-size: 1rem;
+        }
+
+        /* --- Product Catalog Grid System --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-img-link {
+            display: block;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            height: 220px;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-img-link:hover img {
+            transform: scale(1.06);
+        }
+
+        .product-card h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* --- Global Button Styling --- */
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s, opacity 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            margin-top: 0;
+            width: auto;
+        }
+
+        .btn-info {
+            background-color: var(--info);
+        }
+        .btn-info:hover {
+            background-color: #2980b9;
+        }
+
+        /* --- Unified Forms Framework --- */
+        .form-container {
+            background: white;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .form-container h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* --- Admin Framework Dashboard Layout --- */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        @media(min-width: 950px) {
+            .admin-grid {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            border-bottom: 2px solid #f4f6f6;
+            padding-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .edit-active-banner {
+            background-color: #eaf2f8;
+            border-left: 4px solid var(--info);
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        table th, table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eef2f3;
+            font-size: 0.95rem;
+        }
+
+        table th {
+            background-color: #f8faf9;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .status-badge {
+            background: #e8f8f5;
+            color: var(--success);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .inline-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .inline-link:hover {
+            text-decoration: underline;
+        }
+
+        #checkout-summary {
+            font-size: 1.05rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#home" class="brand-link" id="brand-logo">TrendWalk</a>
+        <nav>
+            <span id="user-display" class="user-badge" style="display: none;">Guest</span>
+            
+            <div id="dynamic-nav-links">
+                </div>
+            
+            <select class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+            </select>
+        </nav>
+    </header>
+
+    <div id="home" class="page">
+        <div class="hero">
+            <h2 id="hero-title">Step Into Style</h2>
+            <p id="hero-subtitle">Discover the latest trends in professional clothing and high-grade footwear.</p>
+            <a href="#products" class="btn" style="width: auto; padding: 12px 40px;">Shop Now</a>
+        </div>
+
+        <h3 class="section-title">Why Shop With Us</h3>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🚀</span>
+                <h3>Free Global Shipping</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Complimentary trackable delivery straight to your doorstep on all premium system orders.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <h3>Secure Transactions</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Advanced end-to-end encrypted gateways protect your payment information parameters details safely.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔄</span>
+                <h3>30-Day Free Returns</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Not the perfect sizing fit? Easily exchange or return item selections seamlessly within 30 days.</p>
+            </div>
+        </div>
+
+        <h3 class="section-title">Explore Featured Collections</h3>
+        <div class="collections-grid">
+            <a href="#products?category=Shoes" class="collection-link">
+                <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500" alt="Shoes Collection">
+                <div class="collection-overlay">
+                    <h2>Premium Footwear</h2>
+                    <p>Athletic, boots, casual styles & sneakers</p>
+                </div>
+            </a>
+            <a href="#products?category=Clothes" class="collection-link">
+                <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500" alt="Clothes Collection">
+                <div class="collection-overlay">
+                    <h2>Modern Apparel</h2>
+                    <p>Jackets, designer t-shirts & streetwear clothing</p>
+                </div>
+            </a>
+        </div>
+
+        <h3 class="section-title">What Our Customers Say</h3>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                "The classic running shoes are unbelievably lightweight. Delivery was swift, and checkout parameters were smooth!"
+                <span class="testimonial-author">— Alexander V.</span>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                "Excellent fabric material on the vintage denim jacket selection. Extremely happy to buy items securely here."
+                <span class="testimonial-author">— Sophia M.</span>
+            </div>
+        </div>
+
+        <div class="promo-banner">
+            <div class="promo-text">
+                <h3>Get 15% Off Your Next Purchase!</h3>
+                <p>Join the system subscriber directory log to collect updates directly.</p>
+            </div>
+            <form class="promo-form" onsubmit="processSubscription(event)">
+                <input type="email" id="subscriber-email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn" style="margin-top:0; width:auto; white-space:nowrap;">Subscribe</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="products" class="page">
+        <h2 id="products-heading" class="section-title">Available Products</h2>
+        <div class="product-grid" id="product-container"></div>
+    </div>
+
+    <div id="login" class="page">
+        <div class="form-container">
+            <h2 id="login-heading">User Sign In</h2>
+            <form id="login-form" onsubmit="processLogin(event)">
+                <div class="form-group">
+                    <label>Username / Email Address</label>
+                    <input type="text" id="login-username" placeholder="Enter any test username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password Structure</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-gate" class="page">
+        <div class="form-container" style="text-align: center;">
+            <h2>Admin Security Access</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Enter administrative credentials to view dashboard tables.</p>
+            <form onsubmit="verifyAdminPassword(event)">
+                <div class="form-group" style="text-align: left;">
+                    <label>Admin Gateway Password</label>
+                    <input type="password" id="admin-pass-input" placeholder="Hint: admin123" required>
+                </div>
+                <button type="submit" class="btn" style="background-color: var(--primary);">Unlock Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin" class="page">
+        <h2 class="section-title" style="text-align:left;">Admin Master System Dashboard</h2>
+        <button class="btn" style="width: auto; background-color: #95a5a6; margin-bottom: 20px;" onclick="logoutAdmin()">Lock Control Panel</button>
+        
+        <div class="admin-grid">
+            <div>
+                <div class="dashboard-card">
+                    <h3 id="admin-form-heading">Add New Product Item</h3>
+                    <div id="edit-banner" class="edit-active-banner">
+                        <strong>Mode: Editing Product Asset</strong><br>Saving will override parameters on the target catalog index row.
+                    </div>
+                    <form id="product-form" onsubmit="saveProductForm(event)">
+                        <div class="form-group">
+                            <label>Product Label Name</label>
+                            <input type="text" id="prod-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Store Inventory Category</label>
+                            <select id="prod-category">
+                                <option value="Shoes">Shoes</option>
+                                <option value="Clothes">Clothes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Retail Price ($)</label>
+                            <input type="number" id="prod-price" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Static Image Asset URL</label>
+                            <input type="url" id="prod-img" value="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400">
+                        </div>
+                        <button type="submit" id="form-submit-btn" class="btn">Publish to Catalog</button>
+                        <button type="button" id="form-cancel-btn" class="btn btn-info" style="display:none; margin-top:8px;" onclick="resetFormState()">Cancel Editing</button>
+                    </form>
+                </div>
+            </div>
+
+            <div>
+                <div class="dashboard-card">
+                    <h3>Current Available Products (<span id="count-products">0</span>)</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product Item Name</th>
+                                    <th>Category</th>
+                                    <th>Price Check</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-products"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" style="border-top: 4px solid var(--info);">
+                    <h3>Registered Newsletter Subscribers (<span id="count-subscribers">0</span>)</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Email Address</th>
+                                    <th>Date Logged</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-subscribers"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Users Authenticated on System (<span id="count-users">0</span>)</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tracked Username</th>
+                                    <th>Status Flag</th>
+                                    <th>Session Log ID</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-users"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>All Payment Transactions (<span id="count-payments">0</span>)</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Buyer Profile</th>
+                                    <th>Item Title</th>
+                                    <th>Amount Cleared</th>
+                                    <th>Payment Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-payments"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="payment" class="page">
+        <div class="form-container">
+            <h2 id="payment-heading">Secure Checkout Terminal</h2>
+            <div id="checkout-summary" style="margin-bottom: 25px; font-weight: 600; padding: 12px; background: #f8f9fa; border-left: 4px solid var(--accent); color: var(--dark);"></div>
+            <form onsubmit="processPayment(event)">
+                <div class="form-group">
+                    <label>Full Name (For Order System Records)</label>
+                    <input type="text" id="pay-fullname" required>
+                </div>
+                <div class="form-group">
+                    <label>Debit/Credit Card Number</label>
+                    <input type="text" placeholder="1234 5678 9101 1121" maxlength="19" required>
+                </div>
+                <div class="form-group">
+                    <div style="display: flex; gap: 15px;">
+                        <div style="flex: 1;">
+                            <label>Expiration Date</label>
+                            <input type="text" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div style="flex: 1;">
+                            <label>Security Code (CVV)</label>
+                            <input type="password" placeholder="***" maxlength="3" required>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn" style="background-color: var(--success);">Authorize Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Store Catalog State Storage
+        let products = [
+            { name: "Classic Running Shoes", category: "Shoes", price: 79, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" },
+            { name: "Vintage Denim Jacket", category: "Clothes", price: 59, img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=400" },
+            { name: "Leather Urban Boots", category: "Shoes", price: 120, img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400" },
+            { name: "Casual Cotton T-Shirt", category: "Clothes", price: 25, img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400" }
+        ];
+
+        // Seeded System databases tracking
+        let loggedInUsers = [{ username: "demo_shopper", session: "TW-8924", status: "Active" }];
+        let paymentLogs = [{ buyer: "demo_shopper", item: "Vintage Denim Jacket", price: 59, status: "Cleared" }];
+        let newsletterSubscribers = [
+            { email: "initial_subscriber@trendwalk.com", date: "2026-05-12 09:14" },
+            { email: "fashion_lover@hub.com", date: "2026-06-01 14:22" }
+        ];
+
+        // System Control Flags State Memory
+        let currentUser = null; 
+        let isAdminAuthenticated = false;
+        let selectedProductForPurchase = null;
+        let currentLang = 'en';
+        let currentEditingIndex = null; // Holds target integer value during inventory updates
+
+        const translations = {
+            en: { home: "Home", shop: "Shop", admin: "Admin Dashboard", checkout: "Checkout", login: "Login", logout: "Logout", title: "Step Into Style", subtitle: "Discover the latest trends in professional clothing and high-grade footwear.", avail: "Available Products" },
+            es: { home: "Inicio", shop: "Tienda", admin: "Panel de Admin", checkout: "Pagar", login: "Iniciar Sesión", logout: "Salir", title: "Paso Al Estilo", subtitle: "Descubre las últimas tendencias en ropa profesional y calzado de alta calidad.", avail: "Productos Disponibles" },
+            fr: { home: "Accueil", shop: "Boutique", admin: "Tableau Admin", checkout: "Payer", login: "Connexion", logout: "Déconnexion", title: "Entrez Dans Le Style", subtitle: "Découvrez les dernières tendances en vêtements professionnels et chaussures de quality.", avail: "Produits Disponibles" }
+        };
+
+        // --- Navigation Rendering Engine ---
+        function renderNavigationLinks() {
+            const navContainer = document.getElementById('dynamic-nav-links');
+            const authText = currentUser ? translations[currentLang].logout : translations[currentLang].login;
+            
+            navContainer.innerHTML = `
+                <a href="#home" class="nav-link" id="link-home">${translations[currentLang].home}</a>
+                <a href="#products" class="nav-link" id="link-products">${translations[currentLang].shop}</a>
+                <a href="#admin" class="nav-link" id="link-admin">${translations[currentLang].admin}</a>
+                <a href="#payment" class="nav-link" id="link-payment">${translations[currentLang].checkout}</a>
+                <a href="#authAction" class="nav-link" id="link-auth" onclick="handleAuthNav(event)">${authText}</a>
+            `;
+            updateActiveNavLinkHighlight();
+        }
+
+        // --- Hash Route Navigation Controller ---
+        function router() {
+            let rawHash = window.location.hash || '#home';
+            let pageId = rawHash.split('?')[0]; 
+            
+            let queryParams = {};
+            if (rawHash.includes('?')) {
+                let queryStr = rawHash.split('?')[1];
+                let pairs = queryStr.split('&');
+                pairs.forEach(pair => {
+                    let [key, val] = pair.split('=');
+                    queryParams[key] = decodeURIComponent(val);
+                });
+            }
+
+            if (pageId === '#admin' && !isAdminAuthenticated) {
+                pageId = '#admin-gate';
+            }
+            if (pageId === '#payment' && !selectedProductForPurchase) {
+                alert("Please pick an item from the shop directory before hitting checkout routing!");
+                window.location.hash = '#products';
+                return;
+            }
+
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active-page'));
+            
+            let activeElementId = pageId.substring(1);
+            let activePageDom = document.getElementById(activeElementId);
+            if (activePageDom) {
+                activePageDom.classList.add('active-page');
+            }
+
+            if (pageId === '#products') {
+                renderProducts(queryParams.category);
+            }
+            if (pageId === '#admin') {
+                syncAdminDashboard();
+            }
+
+            updateActiveNavLinkHighlight();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateActiveNavLinkHighlight() {
+            let rawHash = window.location.hash || '#home';
+            let baseHash = rawHash.split('?')[0];
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === baseHash) {
+                    link.classList.add('active-link');
+                } else {
+                    link.classList.remove('active-link');
+                }
+            });
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('hero-title').innerText = translations[lang].title;
+            document.getElementById('hero-subtitle').innerText = translations[lang].subtitle;
+            const heading = document.getElementById('products-heading');
+            if(heading) heading.innerText = translations[lang].avail;
+            
+            renderNavigationLinks();
+        }
+
+        // --- Catalog Presentation Rendering ---
+        function renderProducts(filterCategory = null) {
+            const container = document.getElementById('product-container');
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                if (filterCategory && product.category !== filterCategory) return;
+
+                container.innerHTML += `
+                    <div class="product-card">
+                        <a href="${product.img}" target="_blank" class="product-img-link" title="Click to view full-scale image asset source">
+                            <img src="${product.img}" alt="${product.name}">
+                        </a>
+                        <h3>${product.name}</h3>
+                        <p style="color: var(--text-muted); font-size:0.9rem; margin-bottom:5px;">Category: ${product.category}</p>
+                        <p style="font-weight: 700; color: var(--accent); font-size:1.15rem;">$${product.price}</p>
+                        <button class="btn" onclick="buyProduct('${product.name}', ${product.price})">Buy Now</button>
+                    </div>
+                `;
+            });
+        }
+
+        // --- Marketing Newsletter Capture Logic ---
+        function processSubscription(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('subscriber-email');
+            const targetEmail = emailInput.value.trim();
+            
+            if(targetEmail) {
+                // Formatting clean dynamic execution time string
+                const now = new Date();
+                const timeString = now.getFullYear() + "-" + 
+                                   String(now.getMonth() + 1).padStart(2, '0') + "-" + 
+                                   String(now.getDate()).padStart(2, '0') + " " + 
+                                   String(now.getHours()).padStart(2, '0') + ":" + 
+                                   String(now.getMinutes()).padStart(2, '0');
+
+                newsletterSubscribers.unshift({
+                    email: targetEmail,
+                    date: timeString
+                });
+
+                alert(`Subscription Verified! ${targetEmail} added successfully to TrendWalk listings folder catalog logs.`);
+                emailInput.value = '';
+            }
+        }
+
+        // --- Core Authentication Controller Handlers ---
+        function handleAuthNav(e) {
+            e.preventDefault(); 
+            if (currentUser) {
+                loggedInUsers = loggedInUsers.filter(u => u.username !== currentUser);
+                currentUser = null;
+                document.getElementById('user-display').style.display = 'none';
+                alert("Session closed successfully.");
+                renderNavigationLinks();
+                window.location.hash = '#home';
+            } else {
+                window.location.hash = '#login';
+            }
+        }
+
+        function processLogin(e) {
+            e.preventDefault();
+            const usernameInput = document.getElementById('login-username').value.trim();
+            if (usernameInput) {
+                currentUser = usernameInput;
+                loggedInUsers.push({
+                    username: currentUser,
+                    session: "TW-" + Math.floor(1000 + Math.random() * 9000),
+                    status: "Active"
+                });
+
+                const userBadge = document.getElementById('user-display');
+                userBadge.innerText = `👤 ${currentUser}`;
+                userBadge.style.display = 'inline-block';
+                
+                document.getElementById('login-form').reset();
+                alert(`Welcome back, ${currentUser}! Security clear status confirmed.`);
+                renderNavigationLinks();
+
+                if (selectedProductForPurchase) {
+                    window.location.hash = '#payment';
+                } else {
+                    window.location.hash = '#products';
+                }
+            }
+        }
+
+        // --- Checkout & Operations Processing ---
+        function buyProduct(name, price) {
+            selectedProductForPurchase = { name, price };
+            
+            if (!currentUser) {
+                alert("Authentication Intercept: You must log into the store layout directory before purchasing items!");
+                window.location.hash = '#login';
+                return;
+            }
+            
+            document.getElementById('checkout-summary').innerText = `Selected Order: ${name} — Total Amount Balance: $${price}`;
+            document.getElementById('pay-fullname').value = currentUser;
+            window.location.hash = '#payment';
+        }
+
+        function processPayment(e) {
+            e.preventDefault();
+            const nameOnCard = document.getElementById('pay-fullname').value;
+            
+            paymentLogs.push({
+                buyer: nameOnCard,
+                item: selectedProductForPurchase.name,
+                price: selectedProductForPurchase.price,
+                status: "Cleared"
+            });
+
+            alert(`Payment success! Order for your ${selectedProductForPurchase.name} has been processed.`);
+            selectedProductForPurchase = null;
+            window.location.hash = '#home';
+        }
+
+        // --- Admin Dashboard Master Logic Controllers ---
+        function verifyAdminPassword(e) {
+            e.preventDefault();
+            const enteredPass = document.getElementById('admin-pass-input').value;
+            
+            if (enteredPass === "admin123") {
+                isAdminAuthenticated = true;
+                document.getElementById('admin-pass-input').value = "";
+                window.location.hash = '#admin';
+            } else {
+                alert("Access Denied: Administrative credentials confirmation failed!");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            resetFormState();
+            alert("Admin system terminal secured and locked.");
+            window.location.hash = '#home';
+        }
+
+        // --- Combined Form Save System Router (Handles both Add & Edit) ---
+        function saveProductForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const price = parseInt(document.getElementById('prod-price').value);
+            const img = document.getElementById('prod-img').value.trim();
+
+            if (currentEditingIndex !== null) {
+                // Update mode logic execution path
+                products[currentEditingIndex] = { name, category, price, img };
+                alert("Product configuration file parameters modified successfully inside store catalog!");
+            } else {
+                // Standard create mode execution path
+                products.push({ name, category, price, img });
+                alert("New inventory element pushed seamlessly into live store metrics tables!");
+            }
+
+            resetFormState();
+            syncAdminDashboard();
+        }
+
+        // Initiates Editing State parameters from inventory lists
+        function triggerProductEdit(index) {
+            currentEditingIndex = index;
+            const targetAsset = products[index];
+
+            // Form manipulation updates
+            document.getElementById('prod-name').value = targetAsset.name;
+            document.getElementById('prod-category').value = targetAsset.category;
+            document.getElementById('prod-price').value = targetAsset.price;
+            document.getElementById('prod-img').value = targetAsset.img;
+
+            // Interface adaptation tweaks
+            document.getElementById('admin-form-heading').innerText = "Modify Product Configuration";
+            document.getElementById('edit-banner').style.display = "block";
+            document.getElementById('form-submit-btn').innerText = "Apply Corrections";
+            document.getElementById('form-cancel-btn').style.display = "inline-block";
+
+            // Focus viewport cleanly back to form control container panel top layout
+            document.getElementById('admin-form-heading').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Resets form components back to baseline layout schema default
+        function resetFormState() {
+            currentEditingIndex = null;
+            document.getElementById('product-form').reset();
+            document.getElementById('prod-img').value = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400";
+            
+            document.getElementById('admin-form-heading').innerText = "Add New Product Item";
+            document.getElementById('edit-banner').style.display = "none";
+            document.getElementById('form-submit-btn').innerText = "Publish to Catalog";
+            document.getElementById('form-cancel-btn').style.display = "none";
+        }
+
+        // --- Admin Dashboard Interface Visual Refresh Sync ---
+        function syncAdminDashboard() {
+            // Metrics indicators assignments
+            document.getElementById('count-products').innerText = products.length;
+            document.getElementById('count-users').innerText = loggedInUsers.length;
+            document.getElementById('count-payments').innerText = paymentLogs.length;
+            document.getElementById('count-subscribers').innerText = newsletterSubscribers.length;
+
+            // 1. Render Live Inventory lists metrics tracking (Added operational triggers)
+            const prodTableBody = document.getElementById('admin-table-products');
+            prodTableBody.innerHTML = '';
+            products.forEach((p, index) => {
+                prodTableBody.innerHTML += `
+                    <tr>
+                        <td><strong><a href="${p.img}" target="_blank" class="inline-link">${p.name}</a></strong></td>
+                        <td>${p.category}</td>
+                        <td style="color: var(--accent); font-weight:700;">$${p.price}</td>
+                        <td>
+                            <button class="btn btn-sm btn-info" onclick="triggerProductEdit(${index})">Edit Asset</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // 2. Render Newsletter Marketing directory rows list
+            const subTableBody = document.getElementById('admin-table-subscribers');
+            subTableBody.innerHTML = '';
+            newsletterSubscribers.forEach(sub => {
+                subTableBody.innerHTML += `
+                    <tr>
+                        <td style="color:var(--primary); font-weight:500;">${sub.email}</td>
+                        <td style="font-family: monospace; color: var(--text-muted);">${sub.date}</td>
+                    </tr>
+                `;
+            });
+
+            // 3. Render authenticated active users tracking system elements
+            const userTableBody = document.getElementById('admin-table-users');
+            userTableBody.innerHTML = '';
+            loggedInUsers.forEach(u => {
+                userTableBody.innerHTML += `
+                    <tr>
+                        <td>👤 ${u.username}</td>
+                        <td><span class="status-badge">${u.status}</span></td>
+                        <td style="font-family: monospace; color: var(--text-muted);">${u.session}</td>
+                    </tr>
+                `;
+            });
+
+            // 4. Render financial cleared system rows logging
+            const paymentTableBody = document.getElementById('admin-table-payments');
+            paymentTableBody.innerHTML = '';
+            paymentLogs.forEach(pl => {
+                paymentTableBody.innerHTML += `
+                    <tr>
+                        <td>${pl.buyer}</td>
+                        <td>${pl.item}</td>
+                        <td><strong>$${pl.price}</strong></td>
+                        <td style="color: var(--success); font-weight: bold;">✓ ${pl.status}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- Core Event Listeners Bootstrap Initialization ---
+        window.addEventListener('hashchange', router);
+        window.addEventListener('load', () => {
+            renderNavigationLinks();
+            router();
+        });
+    </script>
+</body>
+</html>
